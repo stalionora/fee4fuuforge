@@ -11,16 +11,16 @@ public abstract class StanceState{
         _basicStance = stance;
     }
 
-    public void MainEnter(FSMContext contxt) {
+    public void MainEnter(FSMStanceContext contxt) {
         MoveInStancePosition(contxt);
         Enter(contxt);
 	}
 
-	public abstract BasicStance Enter(FSMContext contxt);
+	public abstract BasicStance Enter(FSMStanceContext contxt);
     
     public abstract void Exit();
 
-    private void MoveInStancePosition(FSMContext contxt) { 
+    private void MoveInStancePosition(FSMStanceContext contxt) { 
             contxt.CharCntrl.ItemController.SetMove(contxt.CharCntrl.Positions[_basicStance]);
 
 	}
@@ -30,7 +30,7 @@ public abstract class StanceState{
 
 //public class StanceCenter : StanceState{
 //    public StanceCenter() : base(BasicStance.center) { }
-//	public override BasicStance Enter(FSMContext contxt){
+//	public override BasicStance Enter(FSMStanceContext contxt){
 //        Debug.Log("Entering Center BasicStance");
 //        return BasicStance.center;
 //    }

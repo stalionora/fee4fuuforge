@@ -5,13 +5,30 @@ public class SceneBootstrapper: MonoBehaviour {
 	[SerializeField]
 	StanceTracker StanceTracker;
 	[SerializeField]
-	StupidCharController StupidCharCntrl;
+	StupidPlayerController StupidCharCntrl;
 	[SerializeField]
-	public void Awake() {
-		FSMStance fsmStance = new FSMStance(CharStanceCntrl);
-        
-		CharStanceCntrl.OnWeaponChange.AddListener(fsmStance.SetStances);
-		StanceTracker.OnStanceChange.AddListener(fsmStance.StartTransition);
+	StupidCameraController StupidCamCntrl;
+	[SerializeField]
+	InputHandler InputHandler;
+	//[SerializeField]
 
+	public void Awake() {
+		
+		//	stances
+		FSMStance fsmStance = new FSMStance(CharStanceCntrl);
+		CharStanceCntrl.OnWeaponChange.AddListener(fsmStance.SetStances);
+
+		//	player 
+		var playersStates = new PlayerActionState[] { 
+			new PlayerActionStateNull(),
+			new PlayerActionStateStancing(fsmStance,StanceTracker, StupidCamCntrl, StupidCharCntrl) 
+		};
+		FSMPlayer fsmPlayer = new FSMPlayer(playersStates);
+		PlayerFSMTransitController playerStancing = new TransitionToStancing(playersStates[(int)CharActionStateNum.Stancing], fsmPlayer);
+		PlayerFSMTransitController playerIdle = new TransitionToNull(fsmPlayer);
+
+		//	events
+		InputHandler.lkm.AddListener(playerStancing.ExecuteTransit);
+		InputHandler.pkm.AddListener(playerIdle.ExecuteTransit);
 	}
 }

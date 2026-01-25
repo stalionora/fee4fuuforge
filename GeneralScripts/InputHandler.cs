@@ -1,10 +1,23 @@
-using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.Events;
 
 public class InputHandler: MonoBehaviour{
-    private void Start(){
+    public UnityEvent lkm = new();
+    public UnityEvent pkm = new();
+
+    private void Start() {
         Cursor.visible = false;
-    }
+        _actions = new InputSystemActions();
+        InputSystem.actions.Disable();
+        _actions.Enable();
+        //_input
+        //_actions = _input.currentActionMap.actions.
+        _actions.UI.Point.ReadValue<Vector2>(); HandleMouseInput();
+        _actions.UI.Click.started += ctx =>{ Debug.Log("lkm"); lkm.Invoke(); };
+        _actions.UI.RightClick.started += ctx => { Debug.Log("pkm"); ; pkm.Invoke(); };
+	}
+
     void Update(){
         _dir.x = Input.GetAxis("Horizontal");
         _dir.z = Input.GetAxis("Vertical");
@@ -15,9 +28,11 @@ public class InputHandler: MonoBehaviour{
     }
 
     public Vector2 HandleMouseInput(){
-        return Input.mousePosition; 
+        return _actions.UI.Point.ReadValue<Vector2>();
+        //return InputSystem.UI.Position;
     }
 
     Vector3 _dir = Vector3.zero;
+    private InputSystemActions _actions;
 }
 

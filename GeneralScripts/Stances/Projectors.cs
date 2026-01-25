@@ -10,6 +10,8 @@ public abstract class ScreenProjectionController {
     public Vector3[] Points => _points;
 
     public ScreenProjectionController(ProjectionStrategy projectionStrategy, int amount){
+        if(amount == 0)
+            throw new System.ArgumentException("Zero value of point's amount");
         _amountOfPoint = amount;
         _projectionStrategy = projectionStrategy;
         _points = new Vector3[amount];
@@ -26,13 +28,16 @@ public abstract class ScreenProjectionController {
     public void ProjectPoints(){
         _points = new Vector3[AmountOfPoint];
         _projectionStrategy.ProjectPoints(_points, WindowWidth, WindowHeight);
-    }
+		//  OFFSET FOR TRACKING
+		_trackingStartingPointOffset = new Vector3(Mathf.Cos(360 / _points.Length / 2), - Mathf.Sin(360/_points.Length/2), 0);
+	}
 
     //////
     ProjectionStrategy _projectionStrategy;
     Vector3[] _points;
+	Vector3 _trackingStartingPointOffset;
 
-    float _windowWidth = default;
+	float _windowWidth = default;
     float _windowHeight = default;
     int _amountOfPoint = default;
 }
@@ -55,8 +60,6 @@ public class SunFlowerProjectionController: ScreenProjectionController {
 
     //
     public override int FindAreaOfPoint(Vector3 point){
-        //for (int i = 0; i < Points.Length; ++i)
-        //    Debug.Log($"Area of screen #{i} have coordinate = {Points[i]}");
         _currentRadius = (point - _refToBaseStrat.DiskCenter).magnitude;
         if (_currentRadius < _refToBaseStrat.DiskRadius)
             return 0;

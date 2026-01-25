@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class FSMStance{
 	public FSMStance(CharStanceController charCntrl) {
-		_context = new FSMContext(charCntrl);
+		_context = new FSMStanceContext(charCntrl);
 	}
 
 	//public void SetStances(StanceState[] states, ItemController item){
@@ -29,14 +29,14 @@ public class FSMStance{
 
 	private Dictionary<BasicStance, StanceState> _stances = new Dictionary<BasicStance, StanceState>();
 	private StanceState _currentStance;
-	private FSMContext _context;
+	private FSMStanceContext _context;
 }
 
-public class FSMContext {
+public class FSMStanceContext {
 	public CharStanceController CharCntrl => _charCntrl;
 	//public ItemController ItemController => _itemController;
 
-	public FSMContext(CharStanceController charCntrl) { 
+	public FSMStanceContext(CharStanceController charCntrl) { 
 		_charCntrl = charCntrl;
 	}
 	//public void  SetItemController(ItemController item) {

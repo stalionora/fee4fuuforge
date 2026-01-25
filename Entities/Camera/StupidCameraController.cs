@@ -1,17 +1,30 @@
 ﻿using UnityEngine;
 
-class StupidCameraController: MonoBehaviour{
+public class StupidCameraController: MonoBehaviour{
     [SerializeField]
     private InputHandler InputHandler;
 
     private void Start() {
-        _followMouse = new CommandRotateHorizMouse(this.gameObject);
+        _baseCommand = new CommandRotateHorizMouse(this.gameObject);
+        _nullCommand = new CommandNull();
+        _followMouse = _baseCommand;
     }
-
-    private void FixedUpdate() { 
+    
+    private void Update() { 
         _followMouse.Execute(InputHandler.HandleMouseInput());
     }
 
-    private Command _followMouse;
+    public void OnDisableRotation() {
+        _followMouse = _nullCommand;
+	}
+
+    public void OnEnableRotation() {
+        _followMouse = _baseCommand;
+    }
+
+
+	private Command _followMouse;
+    private Command _baseCommand;
+    private Command _nullCommand;
 }
 
